@@ -4,7 +4,7 @@ from time import sleep
 
 import pytest
 
-from sprats.collections import Variable
+from sprats.collections import NonNullableVariable, Variable
 
 
 class A:
@@ -452,3 +452,18 @@ def test_variable_set_from_str_string_type():
 
     with pytest.raises(ValueError, match="invalid is not in a list of valid values"):
         v2.set_from_str("invalid")
+
+
+def test_non_nullable_variable():
+    with pytest.raises(ValueError, match="Value cannot be None"):
+        NonNullableVariable(None)
+
+    v = NonNullableVariable("Hello")
+    with pytest.raises(ValueError, match="Value cannot be None"):
+        v.set_value(None)
+
+    with pytest.raises(ValueError, match="Value cannot be None"):
+        v.value = None
+
+    v.value = "Hello"
+    assert v.value == "Hello"

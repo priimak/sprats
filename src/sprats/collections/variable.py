@@ -149,3 +149,10 @@ class NonNullableVariable[T](Variable[T]):
     @property
     def value(self) -> T:
         return super().value
+
+    @value.setter
+    def value(self, value: T | None):
+        assigned_value, is_changed = self._Variable__assign_value(value)
+        if is_changed:
+            for callback in self.__on_value_change:
+                callback(assigned_value)

@@ -131,3 +131,21 @@ class Variable[T]:
                                 self.value = v
                                 return
                     self.value = self.__type(txt)
+
+
+class NonNullableVariable[T](Variable[T]):
+    def __init__(
+        self,
+        value: T,
+        serializer: Callable[[T], str] = lambda v: f"{v}",
+        deserializer: Callable[[str], T] | None = None,
+        valid_values: list[T] | None = None,
+        on_value_change: Callable[[T | None], None] | None = None,
+        name: str | None = None,
+        clazz: type[object] | None = None,
+    ):
+        super().__init__(value, serializer, deserializer, valid_values, on_value_change, name, clazz, nullable=False)
+
+    @property
+    def value(self) -> T:
+        return super().value
